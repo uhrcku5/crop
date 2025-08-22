@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Disease Detector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+    }
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    nav {
+      background: #1b5e20;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      margin: 15px 0;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #2e7d32;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #1b5e20;
+      color: white;
+      margin-top: 20px;
+    }
+    .upload-box {
+      margin: 20px 0;
+      padding: 15px;
+      border: 2px dashed #2e7d32;
+      text-align: center;
+      border-radius: 10px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌾 Crop Disease Detector</h1>
+    <p>AI-powered tool to detect and manage crop diseases</p>
+  </header>
+
+  <nav>
+    <a href="#upload">Upload Image</a>
+    <a href="#details">Plant Diseases</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="container">
+    <!-- Upload Section -->
+    <div id="upload" class="card">
+      <h2>📷 Upload Crop Image</h2>
+      <div class="upload-box">
+        <input type="file" id="imageUpload" accept="image/*"><br>
+        <button onclick="detectDisease()">Detect Disease</button>
+      </div>
+      <p id="result"></p>
+    </div>
+
+    <!-- Details Section -->
+    <div id="details" class="card">
+      <h2>🌱 Plant Diseases Information</h2>
+      <ul>
+        <li><b>Tomato Blight</b>: Dark spots on leaves, caused by fungus. <i>Solution</i>: Use copper fungicides, avoid overhead watering.</li>
+        <li><b>Powdery Mildew</b>: White powdery coating on leaves. <i>Solution</i>: Spray neem oil or sulfur fungicide.</li>
+        <li><b>Rice Blast</b>: Spindle-shaped lesions on leaves. <i>Solution</i>: Use resistant rice varieties, apply nitrogen carefully.</li>
+        <li><b>Corn Leaf Spot</b>: Brown circular spots on corn leaves. <i>Solution</i>: Rotate crops, apply fungicides.</li>
+        <li><b>Potato Late Blight</b>: Dark brown lesions with white mold. <i>Solution</i>: Remove infected plants, use copper-based sprays.</li>
+        <li><b>Wheat Rust</b>: Reddish-orange pustules on leaves. <i>Solution</i>: Plant resistant varieties, apply fungicides.</li>
+        <li><b>Citrus Canker</b>: Raised corky lesions on leaves/fruits. <i>Solution</i>: Use copper sprays, destroy infected parts.</li>
+      </ul>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="card">
+      <h2>ℹ️ About This Project</h2>
+      <p>
+        The <b>Crop Disease Detector</b> is designed to help farmers and gardeners identify plant diseases early using AI and simple image recognition.
+        By uploading an image of the affected crop, the system suggests possible diseases and their remedies.
+      </p>
+      <p><b>Developed by Swastik Chandak</b></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>🌾 Crop Disease Detector | Developed by Swastik Chandak</p>
+  </footer>
+
+  <script>
+    function detectDisease() {
+      const fileInput = document.getElementById('imageUpload');
+      if (fileInput.files.length === 0) {
+        document.getElementById('result').innerHTML = "⚠️ Please upload an image first!";
+      } else {
+        // Dummy AI output (you can connect real ML model later)
+        const diseases = ["Tomato Blight", "Powdery Mildew", "Rice Blast", "Corn Leaf Spot", "Potato Late Blight", "Wheat Rust", "Citrus Canker"];
+        const randomDisease = diseases[Math.floor(Math.random() * diseases.length)];
+        document.getElementById('result').innerHTML = `✅ Detected Disease: <b>${randomDisease}</b>`;
+      }
+    }
+  </script>
+</body>
+</html>
